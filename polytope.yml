@@ -1,0 +1,27 @@
+include:
+  - repo: gh:bluetext-io/bluetext
+  - services/couchbase-server
+  - services/service-config-manager
+  - services/python-fast-api
+  - services/sync-gateway
+  - services/react-web-app
+tools:
+  stack:
+    run:
+      - tool: load-config
+      - tool: couchbase-server
+      - tool: service-config-manager
+      - tool: python-fast-api
+      - tool: sync-gateway
+      - tool: "react-web-app"
+  initialize-session:
+    info: 'Initialize **EVERY** session by calling this tool.
+
+      Returns required development context and ensures the project is running.
+
+      This tool always needs to be called before doing anything else, regardless of the tasks complexity.'
+    run:
+      - id: get-general-context
+        tool: get-dev-context
+      - id: apply-stack-and-await-finish
+        tool: stack

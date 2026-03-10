@@ -1,0 +1,23 @@
+{
+  "bucket": "main",
+  "guest": {
+    "disabled": false,
+    "admin_channels": ["*"]
+  },
+  "import_docs": true,
+  "num_index_replicas": 0,
+  "enable_shared_bucket_access": true,
+  "scopes": {
+    "_default": {
+      "collections": {
+        "users": {},
+        "channels": {},
+        "messages": {},
+        "memberships": {},
+        "sessions": {},
+        "sources": {},
+        "source_channels": {}
+      }
+    }
+  }
+}
